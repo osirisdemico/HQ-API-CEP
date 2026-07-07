@@ -1,0 +1,51 @@
+services:
+  - name: highq-cep-integration
+    type: worker
+    runtime: python
+    plan: starter
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m highq_cep_integration.poller
+    disk:
+      name: highq-cep-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: HIGHQ_AUTHORIZE_URL
+        sync: false
+      - key: HIGHQ_TOKEN_URL
+        sync: false
+      - key: HIGHQ_BASE_URL
+        sync: false
+      - key: HIGHQ_CLIENT_ID
+        sync: false
+      - key: HIGHQ_CLIENT_SECRET
+        sync: false
+      - key: HIGHQ_REDIRECT_URI
+        sync: false
+      - key: HIGHQ_REFRESH_TOKEN
+        sync: false
+      - key: HIGHQ_ISHEET_ID
+        sync: false
+      - key: HIGHQ_ITEMS_API_VERSION
+        value: "3"
+      - key: HIGHQ_COLUMNS_API_VERSION
+        value: "1"
+      - key: CEP_FIELD
+        value: CEP
+      - key: STREET_FIELD
+        value: Logradouro
+      - key: NEIGHBORHOOD_FIELD
+        value: Bairro
+      - key: CITY_FIELD
+        value: Cidade
+      - key: STATE_FIELD
+        value: UF
+      - key: POLL_INTERVAL_SECONDS
+        value: "30"
+      - key: HIGHQ_TOKEN_CACHE_FILE
+        value: /data/token_cache.json
+      - key: STATE_FILE
+        value: /data/state.json
